@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+  --bg: #eef3f1;
+  --surface: #ffffff;
+  --text: #14302b;
+  --muted: #55706a;
+  --accent: #0f6b5c;
+  --on-accent: #ffffff;
+  --mark: #ffe577;
+  --line: #c5d5d0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #10201d;
+    --surface: #172d29;
+    --text: #e4f0ec;
+    --muted: #9dbab2;
+    --accent: #6fd3bd;
+    --on-accent: #08201b;
+    --mark: #6b5a00;
+    --line: #2e4d46;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: "Readex Pro", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 960px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+header { margin-bottom: 24px; }
+h1 {
+  display: inline-block;
+  background: linear-gradient(transparent 60%, var(--mark) 60%);
+}
+header p, .upload span, #file-status { color: var(--muted); }
+
+main { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+
+#dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 12px;
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+#dropzone.over, #dropzone:hover { background: var(--surface); }
+#file:focus-visible + #file-status { outline: 3px solid var(--accent); }
+#file-status { margin-top: 8px; overflow-wrap: anywhere; }
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 65vh;
+  min-height: 360px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 8px 14px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.bot { align-self: flex-start; border: 1px solid var(--line); }
+.user { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
+
+form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+input, button { font: inherit; border-radius: 8px; padding: 8px 14px; }
+#question {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+button { background: var(--accent); color: var(--on-accent); border: 0; cursor: pointer; }
+:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; }
+}
